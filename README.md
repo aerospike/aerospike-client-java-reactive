@@ -1,11 +1,11 @@
 # Aerospike Reactive Java Client
 
-![Build](https://github.com/aerospike/aerospike-client-java-reactive/workflows/Build/badge.svg)
+[![Build](https://github.com/aerospike/aerospike-client-java-reactive/actions/workflows/build.yml/badge.svg)](https://github.com/aerospike/aerospike-client-java-reactive/actions/workflows/build.yml)
 
 This repository provides reactive extensions for the Aerospike Java Client.
 
 ## Reactor
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.aerospike/aerospike-reactor-client/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.aerospike/aerospike-reactor-client/)
+[![Maven Central](https://img.shields.io/maven-central/v/com.aerospike/aerospike-reactor-client)](https://central.sonatype.com/artifact/com.aerospike/aerospike-reactor-client)
 [![javadoc](https://javadoc.io/badge2/com.aerospike/aerospike-reactor-client/javadoc.svg)](https://javadoc.io/doc/com.aerospike/aerospike-reactor-client)  
 
 ### Package
@@ -14,7 +14,7 @@ This repository provides reactive extensions for the Aerospike Java Client.
 ### Usage
 The documentation for this project can be found on [javadoc.io](https://javadoc.io/doc/com.aerospike/aerospike-reactor-client).
 
-This project can be added through [Maven Central](https://maven-badges.herokuapp.com/maven-central/com.aerospike/aerospike-reactor-client/).
+This project can be added through [Maven Central](https://central.sonatype.com/artifact/com.aerospike/aerospike-reactor-client).
 
 Create a Reactor client
 ```java
@@ -48,9 +48,20 @@ Check the tests for more usage examples.
 
 ### Prerequisites
 * Java 8 or greater.
-* Maven 3.0 or greater.
+* Maven 3.6.3 or greater.
 
 ### Build
 ```sh
 mvn clean package
+```
+
+The tests require a running Aerospike server. By default they connect to `127.0.0.1:3000` and use the `test` namespace.
+To use a different server, pass the connection arguments, for example:
+```sh
+mvn clean package -Dargs="-h 192.168.1.10 -p 3000 -n test"
+```
+
+To build without running the tests:
+```sh
+mvn clean package -DskipTests
 ```
